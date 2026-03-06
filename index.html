@@ -1,61 +1,168 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="da">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Birka Mai & Rasmus — Bryllup</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vores Fest</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:#f5f7fb;
+color:#333;
+}
+
+header{
+height:75vh;
+background:linear-gradient(120deg,#2c3e50,#4ca1af);
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+header h1{
+font-family:'Cinzel',serif;
+font-size:3rem;
+letter-spacing:2px;
+}
+
+nav{
+background:white;
+display:flex;
+justify-content:center;
+gap:30px;
+padding:15px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+position:sticky;
+top:0;
+}
+
+nav a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+section{
+max-width:900px;
+margin:auto;
+padding:60px 20px;
+}
+
+.section-title{
+font-family:'Cinzel',serif;
+text-align:center;
+margin-bottom:40px;
+font-size:2rem;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+margin-bottom:25px;
+}
+
+ul{
+list-style:none;
+padding:0;
+}
+
+li{
+padding:12px;
+border-bottom:1px solid #eee;
+}
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+</style>
 </head>
+
 <body>
-  <header class="hero">
-    <h1>Birka Mai & Rasmus</h1>
-    <p class="subtitle">Vi skal giftes — du er inviteret!</p>
-    <p class="date">Dato: 12. juni 2026 · Sted: Den Gamle Købmandsgård</p>
-  </header>
 
-  <main class="container">
-    <section id="praktisk">
-      <h2>Praktisk information</h2>
-      <ul>
-        <li>Tidspunkt: Ceremoni kl. 15:00, reception og fest efterfølgende.</li>
-        <li>Adresse: Købmandsgården, Stationsvej 10, 1234 By.</li>
-        <li>Parkering: Gratis parkeringsplads ved nabogrunden, 3 min gang.</li>
-        <li>Overnatning: Se anbefalede hoteller i nærheden på kortet.</li>
-        <li>Dresscode: Festligt — kom som du føler dig godt tilpas.</li>
-      </ul>
-    </section>
+<header>
 
-    <section id="tilmelding">
-      <h2>Tilmelding</h2>
-      <p>Tryk på knappen nedenfor for at sende os en mail og tilmelde dig.</p>
-      <button id="rsvpBtn" class="btn">Tilmeld (send email)</button>
-      <p class="note">Mail åbnes i dit mailprogram med emnet <strong>"bryllup"</strong>.</p>
-    </section>
+<h1>Rasmus & Sofies Fest</h1>
+<p>14 Juni 2026</p>
 
-    <section id="onskeliste">
-      <h2>Ønskeliste</h2>
-      <p>Du kan tilføje, redigere eller fjerne ønsker; ændringer gemmes i din browser (lokalt).</p>
+</header>
 
-      <div class="wishlist-controls">
-        <input id="newItem" type="text" placeholder="Tilføj nyt ønske" />
-        <button id="addBtn" class="btn small">Tilføj</button>
-        <button id="exportBtn" class="btn small">Hent som JSON</button>
-        <button id="resetBtn" class="btn small danger">Nulstil</button>
-      </div>
+<nav>
 
-      <ul id="wishlist" class="wishlist"></ul>
-    </section>
+<a href="#info">Praktisk info</a>
+<a href="#wishlist">Ønskeliste</a>
 
-    <section id="kontakt">
-      <h2>Kontakt</h2>
-      <p>Spørgsmål? Send mail til <a href="mailto:rasmusfespam@gmail.com">rasmusfespam@gmail.com</a>.</p>
-    </section>
-  </main>
+</nav>
 
-  <footer>
-    <p>Vi glæder os til at fejre dagen med jer ❤️</p>
-  </footer>
+<section id="info">
 
-  <script src="script.js"></script>
+<h2 class="section-title">Praktisk information</h2>
+
+<div class="card">
+
+<p><b>Adresse:</b> Festvej 10</p>
+<p><b>Program:</b></p>
+
+<p>16:00 Velkomst</p>
+<p>18:00 Middag</p>
+<p>22:00 Fest</p>
+
+</div>
+
+</section>
+
+<section id="wishlist">
+
+<h2 class="section-title">Ønskeliste</h2>
+
+<div class="card">
+
+<ul id="wishlist-items"></ul>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>Vi glæder os til at se jer</p>
+
+</footer>
+
+<script>
+
+fetch("wishlist.json")
+.then(response => response.json())
+.then(data => {
+
+const list = document.getElementById("wishlist-items")
+
+data.wishes.forEach(item => {
+
+const li = document.createElement("li")
+li.textContent = item
+
+list.appendChild(li)
+
+})
+
+})
+
+</script>
+
 </body>
 </html>
