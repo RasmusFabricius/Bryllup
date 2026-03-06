@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Birka Mai & Rasmus — Bryllup</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Birka Mai & Rasmus</h1>
+    <p class="subtitle">Vi skal giftes — du er inviteret!</p>
+    <p class="date">Dato: 12. juni 2026 · Sted: Den Gamle Købmandsgård</p>
+  </header>
+
+  <main class="container">
+    <section id="praktisk">
+      <h2>Praktisk information</h2>
+      <ul>
+        <li>Tidspunkt: Ceremoni kl. 15:00, reception og fest efterfølgende.</li>
+        <li>Adresse: Købmandsgården, Stationsvej 10, 1234 By.</li>
+        <li>Parkering: Gratis parkeringsplads ved nabogrunden, 3 min gang.</li>
+        <li>Overnatning: Se anbefalede hoteller i nærheden på kortet.</li>
+        <li>Dresscode: Festligt — kom som du føler dig godt tilpas.</li>
+      </ul>
+    </section>
+
+    <section id="tilmelding">
+      <h2>Tilmelding</h2>
+      <p>Tryk på knappen nedenfor for at sende os en mail og tilmelde dig.</p>
+      <button id="rsvpBtn" class="btn">Tilmeld (send email)</button>
+      <p class="note">Mail åbnes i dit mailprogram med emnet <strong>"bryllup"</strong>.</p>
+    </section>
+
+    <section id="onskeliste">
+      <h2>Ønskeliste</h2>
+      <p>Du kan tilføje, redigere eller fjerne ønsker; ændringer gemmes i din browser (lokalt).</p>
+
+      <div class="wishlist-controls">
+        <input id="newItem" type="text" placeholder="Tilføj nyt ønske" />
+        <button id="addBtn" class="btn small">Tilføj</button>
+        <button id="exportBtn" class="btn small">Hent som JSON</button>
+        <button id="resetBtn" class="btn small danger">Nulstil</button>
+      </div>
+
+      <ul id="wishlist" class="wishlist"></ul>
+    </section>
+
+    <section id="kontakt">
+      <h2>Kontakt</h2>
+      <p>Spørgsmål? Send mail til <a href="mailto:rasmusfespam@gmail.com">rasmusfespam@gmail.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Vi glæder os til at fejre dagen med jer ❤️</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
