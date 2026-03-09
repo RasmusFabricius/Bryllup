@@ -1,207 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="da">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Birka Mai & Rasmus — Bryllup</title>
 
-<title>Vores Fest</title>
+  <!-- Gaelic/Irish style fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
 
-<!-- Elvish / Gaelic style fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --forest-dark:#1f3d2b;
-  --forest-main:#2f5d3a;
-  --forest-light:#4f7f5f;
-  --gold:#c8b56a;
-  --parchment:#f4f6f2;
-}
-
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-body{
-  font-family:'Cormorant Garamond', serif;
-  background:linear-gradient(180deg,#eef3ee,#e4efe6);
-  color:#1e2a22;
-  line-height:1.7;
-}
-
-/* HERO */
-header{
-  min-height:80vh;
-  background:
-    linear-gradient(rgba(31,61,43,0.6),rgba(31,61,43,0.8)),
-    radial-gradient(circle at top,#4f7f5f,#1f3d2b);
-  color:#f4f6f2;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:40px 20px;
-}
-
-header h1{
-  font-family:'Cinzel Decorative', serif;
-  font-size:3.2rem;
-  letter-spacing:3px;
-  color:var(--gold);
-  margin-bottom:10px;
-}
-
-header p{
-  font-size:1.3rem;
-  opacity:0.9;
-}
-
-/* NAV */
-nav{
-  position:sticky;
-  top:0;
-  background:rgba(244,246,242,0.95);
-  backdrop-filter:blur(6px);
-  display:flex;
-  justify-content:center;
-  gap:35px;
-  padding:16px;
-  border-bottom:1px solid #d8e2da;
-  z-index:10;
-}
-
-nav a{
-  text-decoration:none;
-  font-weight:600;
-  letter-spacing:1px;
-  color:var(--forest-dark);
-  position:relative;
-}
-
-nav a::after{
-  content:"";
-  position:absolute;
-  left:0;
-  bottom:-6px;
-  width:0%;
-  height:2px;
-  background:var(--gold);
-  transition:width 0.3s ease;
-}
-
-nav a:hover::after{
-  width:100%;
-}
-
-/* SECTIONS */
-section{
-  max-width:900px;
-  margin:auto;
-  padding:70px 20px;
-}
-
-.section-title{
-  font-family:'Cinzel Decorative', serif;
-  text-align:center;
-  font-size:2.1rem;
-  margin-bottom:45px;
-  color:var(--forest-main);
-  letter-spacing:2px;
-}
-
-/* CARDS */
-.card{
-  background:var(--parchment);
-  border-radius:18px;
-  padding:35px;
-  box-shadow:
-    0 20px 40px rgba(31,61,43,0.15),
-    inset 0 0 0 1px rgba(200,181,106,0.25);
-}
-
-/* WISHLIST */
-ul{
-  list-style:none;
-}
-
-li{
-  padding:14px 8px;
-  border-bottom:1px solid #d6e2d8;
-  font-size:1.15rem;
-}
-
-li:last-child{
-  border-bottom:none;
-}
-
-/* FOOTER */
-footer{
-  background:linear-gradient(180deg,#1f3d2b,#16291f);
-  color:#e7efe9;
-  text-align:center;
-  padding:40px 20px;
-  font-size:1.1rem;
-}
-
-/* SMALL SCREENS */
-@media(max-width:700px){
-  header h1{
-    font-size:2.4rem;
-  }
-}
-</style>
+  <style>
+    /* Elvish / forest theme — green palette */
+    :root{
+      --bg: #f3fbf6;
+      --panel: #e9f6ed;
+      --accent: #2e6b3a;
+      --accent-2: #5aa56a;
+      --muted: #35623f;
+      --text: #12321b;
+      --gold: #cda84a;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Cormorant Garamond", Georgia, serif;color:var(--text);background:linear-gradient(180deg,var(--bg), #eef8f1);-webkit-font-smoothing:antialiased}
+    header.site-header{padding:2rem 1rem;text-align:center;background:
+      radial-gradient(circle at 10% 10%, rgba(46,107,58,0.08), transparent 20%),
+      linear-gradient(180deg, rgba(46,107,58,0.03), transparent 60%);border-bottom:1px solid rgba(18,50,27,0.06)}
+    .brand{font-family:"Cinzel Decorative", serif;font-size:2.4rem;color:var(--accent);letter-spacing:1px;margin:0}
+    .subtitle{margin:.25rem 0;color:var(--muted);font-size:1rem}
+    nav.main-nav{display:flex;gap:1rem;justify-content:center;padding:.5rem 1rem;margin-top:1rem}
+    nav.main-nav a{color:var(--accent-2);text-decoration:none;padding:.35rem .6rem;border-radius:6px;transition:background .15s}
+    nav.main-nav a:hover{background:rgba(90,165,106,0.08)}
+    .container{max-width:900px;margin:2rem auto;padding:0 1rem}
+    section.card{background:var(--panel);padding:1.15rem;border-radius:12px;margin-bottom:1rem;box-shadow:0 6px 18px rgba(14,38,20,0.03);border:1px solid rgba(18,50,27,0.04)}
+    h2{font-family:"Cinzel Decorative", serif;color:var(--accent);margin:0 0 .5rem 0}
+    p.lead{color:var(--muted);margin:0 0 .75rem 0}
+    /* wishlist styling */
+    #wishlist-items{list-style: none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:.5rem}
+    #wishlist-items li{padding:.6rem .75rem;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.3), rgba(255,255,255,0.05));border:1px solid rgba(18,50,27,0.06);display:flex;align-items:center;gap:.6rem}
+    #wishlist-items li::before{content: "✦";color:var(--gold);margin-right:.5rem;font-size:1.1rem}
+    .meta{font-size:.9rem;color:var(--muted);margin-top:.5rem}
+    footer{padding:1rem;text-align:center;color:var(--muted);font-size:.95rem}
+    /* responsive */
+    @media(min-width:700px){
+      #wishlist-items{grid-template-columns:1fr 1fr}
+      .brand{font-size:3rem}
+    }
+  </style>
 </head>
-
 <body>
+  <header class="site-header">
+    <div class="brand">Birka Mai & Rasmus</div>
+    <div class="subtitle">Vi fejrer kærlighed i skovens ånd</div>
 
-<header>
-  <h1>Rasmus & Sofies Fest</h1>
-  <p>14. juni 2026</p>
-</header>
+    <nav class="main-nav" role="navigation" aria-label="Hovednavigation">
+      <a href="#praktisk">Praktisk information</a>
+      <a href="#onskeliste">Ønskeliste</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
 
-<nav>
-  <a href="#info">Praktisk info</a>
-  <a href="#wishlist">Ønskeliste</a>
-</nav>
+  <main class="container" role="main">
+    <section id="praktisk" class="card" aria-labelledby="praktisk-h">
+      <h2 id="praktisk-h">Praktisk information</h2>
+      <p class="lead">Ceremoni og fest i Den Gamle Købmandsgård, 12. juni 2026. Ceremoni kl. 15:00. Parkering ved indkørslen.</p>
+      <ul>
+        <li>Adresse: Købmandsgården, Stationsvej 10</li>
+        <li>Dresscode: Festligt / Naturligt (elvish touch)</li>
+        <li>Overnatning: Se anbefalede hoteller i nærområdet</li>
+      </ul>
+    </section>
 
-<section id="info">
-  <h2 class="section-title">Praktisk Information</h2>
-  <div class="card">
-    <p><strong>Sted:</strong> Festvej 10, 8000 Aarhus</p>
-    <p><strong>Tid:</strong></p>
-    <p>16:00 – Velkomst</p>
-    <p>18:00 – Middag</p>
-    <p>22:00 – Fest</p>
-    <p><strong>Dresscode:</strong> Sommer / Skov / Elegant</p>
-  </div>
-</section>
+    <section id="onskeliste" class="card" aria-labelledby="onske-h">
+      <h2 id="onske-h">Ønskeliste</h2>
+      <p class="lead">Listen nedenfor hentes fra `wishlist.json`. Listen vises for alle besøgende — kun ejer kan redigere `wishlist.json` i repo'et.</p>
 
-<section id="wishlist">
-  <h2 class="section-title">Ønskeliste</h2>
-  <div class="card">
-    <ul id="wishlist-items"></ul>
-  </div>
-</section>
+      <!-- Requirement 4: list container with id 'wishlist-items' -->
+      <ul id="wishlist-items" aria-live="polite">
+        <!-- JS will populate <li> elements here -->
+      </ul>
 
-<footer>
-  <p>Vi glæder os til at fejre dagen med jer 🌿</p>
-</footer>
+      <div class="meta" id="wishlist-meta" aria-hidden="true"></div>
+    </section>
 
-<script>
-fetch("wishlist.json")
-  .then(r => r.json())
-  .then(data => {
-    const list = document.getElementById("wishlist-items");
-    data.wishes.forEach(wish => {
-      const li = document.createElement("li");
-      li.textContent = wish;
-      list.appendChild(li);
-    });
-  });
-</script>
+    <section id="kontakt" class="card" aria-labelledby="kontakt-h">
+      <h2 id="kontakt-h">Kontakt</h2>
+      <p class="lead">Spørgsmål? Send mail til <a href="mailto:rasmusfespam@gmail.com">rasmusfespam@gmail.com</a>.</p>
+    </section>
+  </main>
 
+  <footer>
+    <small>Design: Elvish · Farver: Skovgrøn · Font: Cinzel Decorative & Cormorant Garamond</small>
+  </footer>
+
+  <script>
+    // Requirement 3 & 11: load wishlist.json using fetch(), render as <li>, and handle errors safely.
+    (function(){
+      const listEl = document.getElementById('wishlist-items')
+      const metaEl = document.getElementById('wishlist-meta')
+
+      function showError(msg){
+        listEl.innerHTML = ''
+        const li = document.createElement('li')
+        li.textContent = msg
+        li.style.color = 'crimson'
+        li.style.fontStyle = 'italic'
+        listEl.appendChild(li)
+        metaEl.textContent = ''
+      }
+
+      async function loadWishlist(){
+        // show temporary loading state
+        listEl.innerHTML = ''
+        const loading = document.createElement('li')
+        loading.textContent = 'Indlæser ønskeliste…'
+        loading.style.opacity = '0.8'
+        listEl.appendChild(loading)
+        metaEl.textContent = ''
+
+        try{
+          const res = await fetch('wishlist.json', {cache: 'no-cache'})
+          if(!res.ok){
+            throw new Error('Netværksfejl: ' + res.status + ' ' + res.statusText)
+          }
+          const data = await res.json()
+          if(!data || !Array.isArray(data.wishes)){
+            throw new Error('Ugyldigt dataformat i wishlist.json')
+          }
+
+          // render list
+          listEl.innerHTML = ''
+          if(data.wishes.length === 0){
+            const li = document.createElement('li')
+            li.textContent = 'Ønskelisten er tom.'
+            li.style.opacity = '0.9'
+            listEl.appendChild(li)
+          } else {
+            data.wishes.forEach(w => {
+              const li = document.createElement('li')
+              li.textContent = w
+              listEl.appendChild(li)
+            })
+          }
+
+          metaEl.textContent = `Antal ønsker: ${data.wishes.length}`
+        } catch(err){
+          console.error('Fejl ved indlæsning af wishlist.json', err)
+          showError('Kunne ikke indlæse ønskelisten. Prøv igen eller kontakt arrangørerne.')
+        }
+      }
+
+      // init
+      loadWishlist()
+    })();
+  </script>
 </body>
 </html>
