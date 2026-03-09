@@ -4,153 +4,58 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Birka Mai & Rasmus — Bryllup</title>
-
-  <!-- Gaelic/Irish style fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
-
-  <style>
-    /* Elvish / forest theme — green palette */
-    :root{
-      --bg: #f3fbf6;
-      --panel: #e9f6ed;
-      --accent: #2e6b3a;
-      --accent-2: #5aa56a;
-      --muted: #35623f;
-      --text: #12321b;
-      --gold: #cda84a;
-    }
-    *{box-sizing:border-box}
-    body{margin:0;font-family:"Cormorant Garamond", Georgia, serif;color:var(--text);background:linear-gradient(180deg,var(--bg), #eef8f1);-webkit-font-smoothing:antialiased}
-    header.site-header{padding:2rem 1rem;text-align:center;background:
-      radial-gradient(circle at 10% 10%, rgba(46,107,58,0.08), transparent 20%),
-      linear-gradient(180deg, rgba(46,107,58,0.03), transparent 60%);border-bottom:1px solid rgba(18,50,27,0.06)}
-    .brand{font-family:"Cinzel Decorative", serif;font-size:2.4rem;color:var(--accent);letter-spacing:1px;margin:0}
-    .subtitle{margin:.25rem 0;color:var(--muted);font-size:1rem}
-    nav.main-nav{display:flex;gap:1rem;justify-content:center;padding:.5rem 1rem;margin-top:1rem}
-    nav.main-nav a{color:var(--accent-2);text-decoration:none;padding:.35rem .6rem;border-radius:6px;transition:background .15s}
-    nav.main-nav a:hover{background:rgba(90,165,106,0.08)}
-    .container{max-width:900px;margin:2rem auto;padding:0 1rem}
-    section.card{background:var(--panel);padding:1.15rem;border-radius:12px;margin-bottom:1rem;box-shadow:0 6px 18px rgba(14,38,20,0.03);border:1px solid rgba(18,50,27,0.04)}
-    h2{font-family:"Cinzel Decorative", serif;color:var(--accent);margin:0 0 .5rem 0}
-    p.lead{color:var(--muted);margin:0 0 .75rem 0}
-    /* wishlist styling */
-    #wishlist-items{list-style: none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:.5rem}
-    #wishlist-items li{padding:.6rem .75rem;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.3), rgba(255,255,255,0.05));border:1px solid rgba(18,50,27,0.06);display:flex;align-items:center;gap:.6rem}
-    #wishlist-items li::before{content: "✦";color:var(--gold);margin-right:.5rem;font-size:1.1rem}
-    .meta{font-size:.9rem;color:var(--muted);margin-top:.5rem}
-    footer{padding:1rem;text-align:center;color:var(--muted);font-size:.95rem}
-    /* responsive */
-    @media(min-width:700px){
-      #wishlist-items{grid-template-columns:1fr 1fr}
-      .brand{font-size:3rem}
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="brand">Birka Mai & Rasmus</div>
-    <div class="subtitle">Vi fejrer kærlighed i skovens ånd</div>
-
-    <nav class="main-nav" role="navigation" aria-label="Hovednavigation">
-      <a href="#praktisk">Praktisk information</a>
-      <a href="#onskeliste">Ønskeliste</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
+  <header class="hero">
+    <h1>Birka Mai & Rasmus</h1>
+    <p class="subtitle">Vi skal giftes — du er inviteret!</p>
+    <p class="date">Dato: 12. juni 2026 · Sted: Den Gamle Købmandsgård</p>
   </header>
 
-  <main class="container" role="main">
-    <section id="praktisk" class="card" aria-labelledby="praktisk-h">
-      <h2 id="praktisk-h">Praktisk information</h2>
-      <p class="lead">Ceremoni og fest i Den Gamle Købmandsgård, 12. juni 2026. Ceremoni kl. 15:00. Parkering ved indkørslen.</p>
+  <main class="container">
+    <section id="praktisk">
+      <h2>Praktisk information</h2>
       <ul>
-        <li>Adresse: Købmandsgården, Stationsvej 10</li>
-        <li>Dresscode: Festligt / Naturligt (elvish touch)</li>
-        <li>Overnatning: Se anbefalede hoteller i nærområdet</li>
+        <li>Tidspunkt: Ceremoni kl. 15:00, reception og fest efterfølgende.</li>
+        <li>Adresse: Købmandsgården, Stationsvej 10, 1234 By.</li>
+        <li>Parkering: Gratis parkeringsplads ved nabogrunden, 3 min gang.</li>
+        <li>Overnatning: Se anbefalede hoteller i nærheden på kortet.</li>
+        <li>Dresscode: Festligt — kom som du føler dig godt tilpas.</li>
       </ul>
     </section>
 
-    <section id="onskeliste" class="card" aria-labelledby="onske-h">
-      <h2 id="onske-h">Ønskeliste</h2>
-      <p class="lead">Listen nedenfor hentes fra `wishlist.json`. Listen vises for alle besøgende — kun ejer kan redigere `wishlist.json` i repo'et.</p>
-
-      <!-- Requirement 4: list container with id 'wishlist-items' -->
-      <ul id="wishlist-items" aria-live="polite">
-        <!-- JS will populate <li> elements here -->
-      </ul>
-
-      <div class="meta" id="wishlist-meta" aria-hidden="true"></div>
+    <section id="tilmelding">
+      <h2>Tilmelding</h2>
+      <p>Tryk på knappen nedenfor for at sende os en mail og tilmelde dig.</p>
+      <button id="rsvpBtn" class="btn">Tilmeld (send email)</button>
+      <p class="note">Mail åbnes i dit mailprogram med emnet <strong>"bryllup"</strong>.</p>
     </section>
 
-    <section id="kontakt" class="card" aria-labelledby="kontakt-h">
-      <h2 id="kontakt-h">Kontakt</h2>
-      <p class="lead">Spørgsmål? Send mail til <a href="mailto:rasmusfespam@gmail.com">rasmusfespam@gmail.com</a>.</p>
+    <section id="onskeliste">
+      <h2>Ønskeliste</h2>
+      <p>Du kan tilføje, redigere eller fjerne ønsker; ændringer gemmes i din browser (lokalt).</p>
+
+      <div class="wishlist-controls">
+        <input id="newItem" type="text" placeholder="Tilføj nyt ønske" />
+        <button id="addBtn" class="btn small">Tilføj</button>
+        <button id="exportBtn" class="btn small">Hent som JSON</button>
+        <button id="resetBtn" class="btn small danger">Nulstil</button>
+      </div>
+
+      <ul id="wishlist" class="wishlist"></ul>
+    </section>
+
+    <section id="kontakt">
+      <h2>Kontakt</h2>
+      <p>Spørgsmål? Send mail til <a href="mailto:rasmusfespam@gmail.com">rasmusfespam@gmail.com</a>.</p>
     </section>
   </main>
 
   <footer>
-    <small>Design: Elvish · Farver: Skovgrøn · Font: Cinzel Decorative & Cormorant Garamond</small>
+    <p>Vi glæder os til at fejre dagen med jer ❤️</p>
   </footer>
 
-  <script>
-    // Requirement 3 & 11: load wishlist.json using fetch(), render as <li>, and handle errors safely.
-    (function(){
-      const listEl = document.getElementById('wishlist-items')
-      const metaEl = document.getElementById('wishlist-meta')
-
-      function showError(msg){
-        listEl.innerHTML = ''
-        const li = document.createElement('li')
-        li.textContent = msg
-        li.style.color = 'crimson'
-        li.style.fontStyle = 'italic'
-        listEl.appendChild(li)
-        metaEl.textContent = ''
-      }
-
-      async function loadWishlist(){
-        // show temporary loading state
-        listEl.innerHTML = ''
-        const loading = document.createElement('li')
-        loading.textContent = 'Indlæser ønskeliste…'
-        loading.style.opacity = '0.8'
-        listEl.appendChild(loading)
-        metaEl.textContent = ''
-
-        try{
-          const res = await fetch('wishlist.json', {cache: 'no-cache'})
-          if(!res.ok){
-            throw new Error('Netværksfejl: ' + res.status + ' ' + res.statusText)
-          }
-          const data = await res.json()
-          if(!data || !Array.isArray(data.wishes)){
-            throw new Error('Ugyldigt dataformat i wishlist.json')
-          }
-
-          // render list
-          listEl.innerHTML = ''
-          if(data.wishes.length === 0){
-            const li = document.createElement('li')
-            li.textContent = 'Ønskelisten er tom.'
-            li.style.opacity = '0.9'
-            listEl.appendChild(li)
-          } else {
-            data.wishes.forEach(w => {
-              const li = document.createElement('li')
-              li.textContent = w
-              listEl.appendChild(li)
-            })
-          }
-
-          metaEl.textContent = `Antal ønsker: ${data.wishes.length}`
-        } catch(err){
-          console.error('Fejl ved indlæsning af wishlist.json', err)
-          showError('Kunne ikke indlæse ønskelisten. Prøv igen eller kontakt arrangørerne.')
-        }
-      }
-
-      // init
-      loadWishlist()
-    })();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
